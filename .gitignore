@@ -1,0 +1,31 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.env
+
+# Do not upload datasets or database files per Purplle's instructions
+data/*.csv
+data/*.jsonl
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+data/*.db-journal
+
+# Do not upload video files
+*.mp4
+*.avi
+*.mkv
+*.mov
+pipeline/input/
+pipeline/output/
+
+# Logs
+*.log
+logs/
+
+# IDE/OS specific
+.vscode/
+.idea/
+.DS_Store

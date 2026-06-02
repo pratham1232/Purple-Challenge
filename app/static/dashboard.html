@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purplle Store Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+    <div id="stale-feed-banner" class="banner hidden">
+        <div class="banner-content">
+            <span class="pulse-dot"></span>
+            <strong>CRITICAL ALERT: STALE FEED</strong>
+            <p>No events received in the last 10 minutes. Camera connection may be down.</p>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="brand">
+                <div class="logo">P</div>
+                <div>
+                    <h1>Store Intelligence</h1>
+                    <p id="store-selector">STORE_BLR_002</p>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot healthy"></span>
+                <span id="system-status">Live</span>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Key Metrics Row -->
+            <div class="card metric-card">
+                <h3>Unique Visitors (Today)</h3>
+                <div class="metric-value" id="val-visitors">--</div>
+                <div class="metric-subtitle">Excluding staff</div>
+            </div>
+            
+            <div class="card metric-card">
+                <h3>Conversion Rate</h3>
+                <div class="metric-value" id="val-conversion">--%</div>
+                <div class="sparkline-container">
+                    <canvas id="conversion-chart" width="200" height="40"></canvas>
+                </div>
+            </div>
+
+            <div class="card metric-card queue-card" id="queue-card">
+                <h3>Current Queue Depth</h3>
+                <div class="metric-value" id="val-queue">--</div>
+                <div class="metric-subtitle">Persons in billing zone</div>
+            </div>
+
+            <div class="card metric-card">
+                <h3>Queue Abandonment</h3>
+                <div class="metric-value" id="val-abandon">--%</div>
+                <div class="metric-subtitle">Left queue without purchase</div>
+            </div>
+
+            <!-- Heatmap Section -->
+            <div class="card heatmap-section col-span-2">
+                <div class="card-header">
+                    <h3>Zone Heatmap</h3>
+                    <span id="heatmap-confidence" class="badge">--</span>
+                </div>
+                <div class="heatmap-grid" id="heatmap-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Anomalies Section -->
+            <div class="card anomalies-section col-span-2">
+                <div class="card-header">
+                    <h3>Active Anomalies</h3>
+                    <span class="pulse-icon"></span>
+                </div>
+                <div class="anomalies-list" id="anomalies-container">
+                    <!-- Populated by JS -->
+                    <div class="empty-state">No active anomalies detected</div>
+                </div>
+            </div>
+            
+            <!-- Funnel Section -->
+            <div class="card funnel-section col-span-full">
+                <div class="card-header">
+                    <h3>Conversion Funnel (Sessions)</h3>
+                </div>
+                <div class="funnel-container" id="funnel-container">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

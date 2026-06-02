@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+*.mp4
+*.xlsx
+*.pt
+*.pdf
+.git/
+.coveragerc
+.pytest_cache/
+tests/
+pipeline/input/
+pipeline/output/
+data/*.csv
+data/*.jsonl
+data/*.db
+data/*.sqlite
+data/*.sqlite3
